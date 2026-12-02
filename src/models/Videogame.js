@@ -13,7 +13,7 @@ const videogameSchema = new mongoose.Schema({
         type: String,
         required: true
     }
-})
+}, { versionKey: false })
 
 const Videogame = mongoose.model("Videogame", videogameSchema)
 
