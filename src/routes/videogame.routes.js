@@ -23,4 +23,22 @@ videogameRouter.post("/", async (req, res) => {
     }
 })
 
+videogameRouter.put("/:id", async (req, res) => {
+    try {
+        const videogame = await Videogame.findByIdAndUpdate(
+            req.params.id,
+            req.body,
+            { new: true, runValidators: true }
+        );
+
+        if (!videogame) {
+            return res.status(404).json({ message: "Videojuego no encontrado" });
+        }
+
+        res.json(videogame);
+    } catch (error) {
+        res.status(400).json({ message: error.message });
+    }
+});
+
 export { videogameRouter }
