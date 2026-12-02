@@ -41,4 +41,18 @@ videogameRouter.put("/:id", async (req, res) => {
     }
 });
 
+videogameRouter.delete("/:id", async (req, res) => {
+    try {
+        const videogame = await Videogame.findByIdAndDelete(req.params.id);
+
+        if (!videogame) {
+            return res.status(404).json({ message: "Videojuego no encontrado" });
+        }
+
+        res.json({ message: "Videojuego eliminado correctamente" });
+    } catch (error) {
+        res.status(400).json({ message: error.message });
+    }
+});
+
 export { videogameRouter }
