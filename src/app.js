@@ -1,8 +1,11 @@
 import express from "express"
+import { videogameRouter } from "./routes/videogame.routes.js"
 
 const app = express()
 
 app.use(express.json())
+
+app.use("/api/videogames", videogameRouter)
 
 app.get("/", (req, res) => {
     res.json({
