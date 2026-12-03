@@ -15,6 +15,11 @@ const videogameSchema = new mongoose.Schema({
     }
 }, { versionKey: false })
 
+videogameSchema.index(
+    { title: 1, platform: 1 },
+    { unique: true }
+);
+
 const Videogame = mongoose.model("Videogame", videogameSchema)
 
 export { Videogame }

@@ -1,6 +1,7 @@
 import express from "express"
 import { Videogame } from "../models/Videogame.js";
 import { verifyToken } from "../middleware/auth.middleware.js";
+import mongoose from "mongoose";
 
 const videogameRouter = express.Router()
 
@@ -22,12 +23,24 @@ videogameRouter.post("/", async (req, res) => {
 
         res.status(201).json(videogame)
     } catch (error) {
-        res.status(400).json({ message: error.message })
+        if (error.code === 11000) {
+            return res.status(409).json({
+                message: "Este videojuego ya está registrado para esa plataforma"
+            });
+        }
+
+        res.status(400).json({ message: error.message });
     }
 })
 
 videogameRouter.put("/:id", async (req, res) => {
     try {
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+    return res.status(400).json({
+        message: "ID de videojuego inválido"
+    });
+}
+
         const videogame = await Videogame.findByIdAndUpdate(
             req.params.id,
             req.body,
@@ -39,13 +52,25 @@ videogameRouter.put("/:id", async (req, res) => {
         }
 
         res.json(videogame);
-    } catch (error) {
-        res.status(400).json({ message: error.message });
+} catch (error) {
+    if (error.code === 11000) {
+        return res.status(409).json({
+            message: "Este videojuego ya está registrado para esa plataforma"
+        });
     }
+
+    res.status(400).json({ message: error.message });
+}
 });
 
 videogameRouter.delete("/:id", async (req, res) => {
     try {
+        if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+    return res.status(400).json({
+        message: "ID de videojuego inválido"
+    });
+}
+
         const videogame = await Videogame.findByIdAndDelete(req.params.id);
 
         if (!videogame) {
