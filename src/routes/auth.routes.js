@@ -15,6 +15,23 @@ authRouter.post("/register", async (req, res) => {
     try {
         const { username, email, password } = req.body;
 
+        if (!username || !email || !password) {
+    return res.status(400).json({
+        message: "Todos los campos son obligatorios"
+    });
+}
+
+if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({
+        message: "El email no tiene un formato válido"
+    });
+}
+
+if (password.length < 6) {
+    return res.status(400).json({
+        message: "La contraseña debe tener al menos 6 caracteres"
+    });
+}
         const existingUser = await User.findOne({ email });
 
         if (existingUser) {
@@ -43,7 +60,9 @@ authRouter.post("/register", async (req, res) => {
         });
 
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        res.status(500).json({
+            message: "Error interno del servidor"
+});
     }
 });
 
@@ -84,7 +103,9 @@ res.json({
 });
 
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        res.status(500).json({
+            message: "Error interno del servidor"
+});
     }
 });
 
