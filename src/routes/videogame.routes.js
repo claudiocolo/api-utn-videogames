@@ -1,7 +1,10 @@
 import express from "express"
 import { Videogame } from "../models/Videogame.js";
+import { verifyToken } from "../middleware/auth.middleware.js";
 
 const videogameRouter = express.Router()
+
+videogameRouter.use(verifyToken)
 
 videogameRouter.get("/", async (req, res) => {
     try {
